@@ -21,7 +21,7 @@ foreach ($path in $FilePath) {
         }
 
         Write-Host "Processing: $resolvedPath"
-        & $exe -v -p 0 -- $resolvedPath
+        & $exe -c m -p 0 -t 254 -x 1200 -y 1200 -cs -a -0.1 -- $resolvedPath
 
         if ($LASTEXITCODE -ne 0) {
             Write-Error "pdf-crop-margins failed for: $resolvedPath"
